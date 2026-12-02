@@ -225,7 +225,12 @@ def run_video_threaded(*, model: OSDMasker, args: argparse.Namespace) -> None:
 def probe_video_threaded(*, model: OSDMasker, args: argparse.Namespace) -> int:  # noqa: C901 - no clean way to cut this
     """Return 0 if the input video has burn-in, 1 otherwise."""
     with ThreadPoolExecutor(max_workers=2) as executor:
-        context = _ReadVideoThreadContext(filepath=args.video, executor=executor, device=args.device)
+        context = _ReadVideoThreadContext(
+            filepath=args.video,
+            executor=executor,
+            device=args.device,
+            sample_interval_seconds=1.0,
+        )
         try:
             process_out_queue = Queue(1)
 

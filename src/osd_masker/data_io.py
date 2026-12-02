@@ -60,21 +60,28 @@ class _ReadVideoThreadContext:
         device: torch.device,
         executor: ThreadPoolExecutor,
         batch_size: int = 1,
+        sample_interval_seconds: float = 0.0,
     ) -> None:
+        self.sample_interval_seconds = sample_interval_seconds
+
         self.container = av.open(filepath, mode="r")
 
-        height = self.container.streams.video[0].height
-        width = self.container.streams.video[0].width
-        self.shape = (height, width)
+        try:
+            height = self.container.streams.video[0].height
+            width = self.container.streams.video[0].width
+            self.shape = (height, width)
 
-        self.batches = (
-            _Batch(allocate_tensor(height=height, width=width, batch_size=batch_size, device=device)),
-            _Batch(allocate_tensor(height=height, width=width, batch_size=batch_size, device=device)),
-        )
+            self.batches = (
+                _Batch(allocate_tensor(height=height, width=width, batch_size=batch_size, device=device)),
+                _Batch(allocate_tensor(height=height, width=width, batch_size=batch_size, device=device)),
+            )
 
-        self.cancel = Event()
+            self.cancel = Event()
 
-        self.future = executor.submit(_read_video_thread, context=self)
+            self.future = executor.submit(_read_video_thread, context=self)
+        except BaseException:
+            self.container.close()
+            raise
 
         self.read_index = 0
 
@@ -150,6 +157,9 @@ def load_training_videos_from_directory(  # noqa: C901 - no clean way to cut thi
                         data_batch = data_thread.read_batch()
                         mask_batch = mask_thread.read_batch()
 
+                        if data_thread.cancel.is_set() or mask_thread.cancel.is_set():
+                            return
+
                         if len(data_batch.pts_list) != len(mask_batch.pts_list):
                             raise RuntimeError("Image and mask videos have different number of frames")
 
@@ -183,7 +193,6 @@ def load_training_videos_from_directory(  # noqa: C901 - no clean way to cut thi
 def _read_video_thread(  # noqa: C901 - no clean way to cut this
     *,
     context: _ReadVideoThreadContext,
-    sample_interval_seconds: float = 0.0,
 ) -> None:
     """Feed decoded video frames into a queue for another thread to read."""
     try:
@@ -195,7 +204,7 @@ def _read_video_thread(  # noqa: C901 - no clean way to cut this
                     if raw_frame.pts is None or raw_frame.time_base is None:
                         raise RuntimeError("Video frame does not have timestamp information")
                     curr_sample_seconds = float(raw_frame.pts * raw_frame.time_base)
-                    if curr_sample_seconds >= prev_sample_seconds + sample_interval_seconds:
+                    if curr_sample_seconds >= prev_sample_seconds + context.sample_interval_seconds:
                         prev_sample_seconds = curr_sample_seconds
                         yield raw_frame
             except av.error.EOFError:
@@ -214,11 +223,10 @@ def _read_video_thread(  # noqa: C901 - no clean way to cut this
                 count = 0
                 for _, raw_frame in zip(range(batch.data.shape[0]), sampler, strict=False):
                     if raw_frame.pts is None or raw_frame.time_base is None:
-                        batch.data_ready_for_use.set()
                         raise RuntimeError("Video frame does not have timestamp information")
-                    batch.pts_list.append(raw_frame.pts * raw_frame.time_base)
                     image = raw_frame.to_ndarray(format="gray")
                     batch.data[count, 0].numpy()[: image.shape[0], : image.shape[1]] = image
+                    batch.pts_list.append(raw_frame.pts * raw_frame.time_base)
                     count += 1
 
                 batch.data_ready_for_use.set()
@@ -228,3 +236,5 @@ def _read_video_thread(  # noqa: C901 - no clean way to cut this
     except BaseException:
         context.cancel.set()
         raise
+    finally:
+        context.container.close()
