@@ -1,8 +1,15 @@
 Welcome to OSD Maskers' documentation!
 ======================================
 
-Check back later!
+OSD Masker is a PyTorch model for estimating masks for text and other on-screen
+display (OSD) elements burned into images or video frames.
 
+.. toctree::
+   :maxdepth: 2
+
+   installation
+   usage
+   release_notes/index
 
 Acknowledgment
 --------------
