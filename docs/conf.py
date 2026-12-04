@@ -94,6 +94,7 @@ extensions = [
     "sphinx-prompt",
     "sphinx_copybutton",
     "sphinx_click",
+    "sphinx_design",
 ]
 copybutton_prompt_text = r"\$ "
 copybutton_prompt_is_regexp = True
