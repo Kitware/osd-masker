@@ -95,9 +95,11 @@ extensions = [
     "sphinx_copybutton",
     "sphinx_click",
     "sphinx_design",
+    "myst_nb",
 ]
 copybutton_prompt_text = r"\$ "
 copybutton_prompt_is_regexp = True
+nb_execution_mode = "off"
 
 suppress_warnings = [
     # Suppressing duplicate label warning from autosectionlabel extension.

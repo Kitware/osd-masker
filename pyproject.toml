@@ -89,6 +89,9 @@ doctest_optionflags = [
     "NORMALIZE_WHITESPACE",
     "IGNORE_EXCEPTION_DETAIL",
 ]
+markers = [
+    "notebooks: Static type checks for example notebooks",
+]
 
 [tool.pytest-codeblock]
 test_nameless_codeblocks = true
