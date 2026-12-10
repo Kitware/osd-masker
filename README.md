@@ -1,11 +1,11 @@
-# OSD Masker
+# OSDMasker
 
-OSD Masker is a PyTorch model for estimating masks for text and other on-screen
+OSDMasker is a PyTorch model for estimating masks for text and other on-screen
 display (OSD) elements burned into images or video frames.
 
 ## Installation
 
-OSD Masker requires Python 3.10–3.14. To install via `pip`:
+OSDMasker requires Python 3.10–3.14. To install via `pip`:
 
 ```bash
 pip install osd-masker
@@ -17,7 +17,7 @@ For more detailed installation instructions, see the
 ## Basic Usage
 
 The following example runs on a CPU and has been tested on Linux. A GPU is
-optional but strongly recommended for using OSD Masker.
+optional but strongly recommended for using OSDMasker.
 
 This example estimates a mask for a blank grayscale image:
 

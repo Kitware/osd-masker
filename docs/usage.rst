@@ -1,7 +1,7 @@
 Basic Usage
 ===========
 
-OSD Masker takes grayscale images as PyTorch tensors with shape ``(N, 1, H, W)``,
+OSDMasker takes grayscale images as PyTorch tensors with shape ``(N, 1, H, W)``,
 where ``N`` is the number of images. Pixel values must be floats between 0 and 1,
 and height and width must be divisible by 8.
 
