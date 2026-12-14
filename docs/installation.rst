@@ -1,21 +1,21 @@
 Installation
 ============
 
-OSD Masker requires Python 3.10–3.14. The usage example has been tested on Linux.
+OSDMasker requires Python 3.10–3.14. The usage example has been tested on Linux.
 A GPU is optional but strongly recommended.
 
-Installing OSD Masker
-------------------------
+Installing OSDMasker
+--------------------
 
 .. tab-set::
 
    .. tab-item:: pip
 
-      Install OSD Masker from `PyPI <https://pypi.org/project/osd-masker/>`_:
+      Install OSDMasker from `PyPI <https://pypi.org/project/osd-masker/>`_:
 
       .. warning::
 
-         The recommended way to install OSD Masker via ``pip`` is to use a virtual environment. To learn
+         The recommended way to install OSDMasker via ``pip`` is to use a virtual environment. To learn
          more, see `creating virtual environments in the Python Packaging User Guide
          <https://packaging.python.org/en/latest/tutorials/installing-packages/#creating-virtual-environments>`_.
 
@@ -27,18 +27,18 @@ Installing OSD Masker
 
       .. _from-source:
 
-      Install from source with `Poetry`_ when you are contributing to OSD Masker, need to
+      Install from source with `Poetry`_ when you are contributing to OSDMasker, need to
       build the documentation locally, or want to run the test suite.
 
       .. warning::
-        Poetry installation is only recommended for advanced OSD Masker users. For most users, pip installation is
+        Poetry installation is only recommended for advanced OSDMasker users. For most users, pip installation is
         sufficient.
 
       The following assumes `Poetry`_ is already installed. Otherwise, please refer to Poetry
       `installation`_ and `usage`_ before proceeding.
 
       .. note::
-        OSD Masker requires Poetry 2.2 or higher.
+        OSDMasker requires Poetry 2.2 or higher.
 
       .. rubric:: About Poetry
 
@@ -46,7 +46,7 @@ Installing OSD Masker
       and package building. It streamlines development by automating tasks like dependency resolution,
       ensuring consistent environments across different machines, and simplifying the packaging and
       publishing of Python projects. `Poetry`_ also allows developers to install multi-dependency groups
-      like OSD Masker's docs, tests, and linting tools.
+      like OSDMasker's docs, tests, and linting tools.
 
       **Be sure to note the following warning from Poetry's own documentation**:
 
@@ -84,7 +84,7 @@ Installing OSD Masker
 
       .. rubric:: Building the Documentation
 
-      The documentation for OSD Masker is maintained as a collection of
+      The documentation for OSDMasker is maintained as a collection of
       `reStructuredText`_ documents in the :file:`docs/` folder of the project.
       The :program:`Sphinx` documentation tool can process this documentation
       into a variety of formats, the most common of which is HTML.
