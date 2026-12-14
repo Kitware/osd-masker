@@ -276,7 +276,7 @@ def probe_video_threaded(*, model: OSDMasker, args: argparse.Namespace) -> int: 
 def main() -> None:  # pragma: no cover
     """Run the evaluation script."""
     parser = argparse.ArgumentParser("Detect burn-in in an image or video.")
-    parser.add_argument("-m", "--model", type=Path, default=Path("model.pth"))
+    parser.add_argument("-m", "--model", type=Path, default=Path("data/model.pth"))
     input_group = parser.add_mutually_exclusive_group(required=True)
     input_group.add_argument("-i", "--image", type=Path)
     input_group.add_argument("-v", "--video", type=Path)

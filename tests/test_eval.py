@@ -14,9 +14,8 @@ def device() -> torch.device:
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
-def test_load_model(tmp_path: pathlib.Path, device: str) -> None:
-    model_path = tmp_path / "model.pth"
-    torch.save(OSDMasker().state_dict(), model_path)
+def test_load_model(pytestconfig: pytest.Config, device: str) -> None:
+    model_path = pytestconfig.rootpath / "data" / "model.pth"
     video_path = os.path.join(os.path.dirname(__file__), "data", "test.mp4")
     args = argparse.Namespace(model=model_path, device=device, video=video_path, no_compile=True)
     model = load_model(args)
