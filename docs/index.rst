@@ -9,6 +9,7 @@ display (OSD) elements burned into images or video frames.
 
    installation
    usage
+   examples/osd_masker_tutorial
    release_notes/index
 
 Acknowledgment
