@@ -14,9 +14,10 @@ def device() -> torch.device:
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
-def test_save_load_model(tmp_path: pathlib.Path, device: str) -> None:
-    model_path = tmp_path / "model.pth"
-    args = argparse.Namespace(model=model_path, device=device, output=model_path, no_compile=True)
+def test_save_load_model(pytestconfig: pytest.Config, tmp_path: pathlib.Path, device: str) -> None:
+    model_path_in = pytestconfig.rootpath / "data" / "model.pth"
+    model_path_out = tmp_path / "model.pth"
+    args = argparse.Namespace(model=model_path_in, device=device, output=model_path_out, no_compile=True)
     save_model(model=OSDMasker(), args=args)
     model = load_model(args)
     assert isinstance(model, OSDMasker)
